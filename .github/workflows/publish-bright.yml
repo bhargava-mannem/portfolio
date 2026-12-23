@@ -1,0 +1,20 @@
+name: publish-bright
+"on": workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          git config user.name "bhargava-mannem"
+          git config user.email "bhargava-mannem@users.noreply.github.com"
+          git show 685e392:bhargava-mannem-portfolio.html > index.html
+          git show 685e392:bhargava-mannem-portfolio.html > bhargava-mannem-portfolio.html
+          git rm -q .github/workflows/publish-bright.yml
+          git add index.html bhargava-mannem-portfolio.html
+          git commit -m "Republish new bright 3D portfolio as index.html"
+          git push origin HEAD:main
