@@ -7,10 +7,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - run: |
-          cp bhargava-mannem-portfolio.html index.html
+          git show 89e800d:bhargava-mannem-portfolio.html > index.html
+          git show 89e800d:bhargava-mannem-portfolio.html > bhargava-mannem-portfolio.html
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html
+          git add index.html bhargava-mannem-portfolio.html
           git commit -m "Publish mobile-fixed dark cinematic portfolio as index.html" || exit 0
           git push
