@@ -1,0 +1,16 @@
+name: publish-mobile
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cp bhargava-mannem-portfolio.html index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Publish mobile-fixed dark cinematic portfolio as index.html" || exit 0
+          git push
